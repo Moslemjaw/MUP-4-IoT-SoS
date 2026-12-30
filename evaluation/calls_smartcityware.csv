@@ -1,0 +1,11 @@
+service,operations,direct_consumer_calls,indirect_consumer_calls,calls_to_other_services
+Traffic Information Service,2,1,7,0
+Transport and Parking Information,2,1,1,0
+Traffic Signal Control / Violation,3,1,6,1
+Crime Prevention / Smartphone Safety,3,1,1,1
+Incident Management,3,0,0,2
+Emergency Service,3,1,1,2
+Protection Service,3,1,5,2
+User App,2,0,0,2
+Smartphone Safety Interface,1,0,0,1
+Orchestrator (Middleware),4,6,0,1

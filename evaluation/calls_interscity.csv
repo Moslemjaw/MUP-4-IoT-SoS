@@ -1,0 +1,18 @@
+service,operations,direct_consumer_calls,indirect_consumer_calls,calls_to_other_services
+Traffic Information Service,1,1,7,0
+Fast Route Information,1,1,7,0
+Transport Information,1,1,1,0
+Parking Space Information,1,1,1,0
+Traffic Signal Control,1,1,6,0
+Traffic Violations / Illegal Parking,2,0,0,1
+Crime Prevention,2,0,0,1
+Smartphone Safety,2,1,1,1
+Incident Management,3,0,0,2
+Emergency Service,4,1,1,3
+Protection Service,4,1,5,3
+Transport Information Interface,1,0,0,1
+Parking Space Information Interface,1,0,0,1
+Fast Route Information Interface,1,0,0,1
+Traffic Information Interface,1,0,0,1
+Smartphone Safety Interface,1,0,0,1
+Orchestrator (Middleware),4,11,0,1

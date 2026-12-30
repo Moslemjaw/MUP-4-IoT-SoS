@@ -1,0 +1,15 @@
+ID,Modelling requirement,Proposed,SysML,SoaML,UML4 IoT,SoaML4 IoT,AMADEOS,Arrowhead
+R1,Physical devices,dedicated,partial,none,dedicated,dedicated,partial,none
+R2,Service provider with cloud or fog hosting,dedicated,none,none,partial,dedicated,none,partial
+R3,"Synchronous, asynchronous, and streaming communication with protocol",dedicated,partial,partial,partial,partial,dedicated,dedicated
+R4,Response time or other timing properties,dedicated,partial,none,none,dedicated,dedicated,none
+R5,Composition of services,dedicated,partial,dedicated,partial,partial,partial,dedicated
+R6,Coordination of service interactions,dedicated,partial,dedicated,none,dedicated,partial,partial
+R7,Conflicting demands and their resolution,dedicated,none,none,none,none,partial,none
+R8,Fault handling,dedicated,none,partial,none,partial,dedicated,none
+R9,Provided and required interfaces,dedicated,dedicated,dedicated,dedicated,dedicated,partial,dedicated
+R10,Ownership or managerial independence of systems,dedicated,none,partial,none,partial,dedicated,partial
+R11,Evolution of constituent systems,none,none,none,none,none,dedicated,none
+R12,Security properties,none,none,none,partial,none,dedicated,dedicated
+R13,Executable semantics or model execution,none,partial,none,partial,dedicated,none,none
+,Dedicated constructs (out of 13),10,1,3,2,6,6,4

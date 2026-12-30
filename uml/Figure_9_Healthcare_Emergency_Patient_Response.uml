@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:MUP4IoTSoS="http://github.com/Prof-Aziz/Software-Modelling-Framework/MUP-4-IoT-SoS/1.0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="http://github.com/Prof-Aziz/Software-Modelling-Framework/MUP-4-IoT-SoS/1.0 MUP-4-IoT-SoS.profile.uml#_9SFXwQQpEfKju6yyTDWBvg">
+  <uml:Model xmi:id="_9VUR8AQpEfKju6yyTDWBvg" name="Figure 9 Healthcare Emergency Patient Response">
+    <packagedElement xmi:type="uml:Package" xmi:id="_9VUR9AQpEfKju6yyTDWBvg" name="Home Gateway Fog">
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VUR9gQpEfKju6yyTDWBvg" name="Remote Patient Monitoring"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VVgEwQpEfKju6yyTDWBvg" name="Vital Signs Collection">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VhGRQQpEfKju6yyTDWBvg" name="provides Vital Signs Collection" type="_9VhGQQQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <interfaceRealization xmi:id="_9VhGRAQpEfKju6yyTDWBvg" name="Vital Signs Collection realization" client="_9VVgEwQpEfKju6yyTDWBvg" supplier="_9VhGQQQpEfKju6yyTDWBvg" contract="_9VhGQQQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9VVgFQQpEfKju6yyTDWBvg" name="Collect_Vitals"/>
+        <ownedOperation xmi:id="_9VVgFgQpEfKju6yyTDWBvg" name="Stream_Vitals"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9VVgFwQpEfKju6yyTDWBvg" name="Vital Signs Collection Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VVgGgQpEfKju6yyTDWBvg" name="Deterioration Detection">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VhGRwQpEfKju6yyTDWBvg" name="requires Vital Signs Collection" type="_9VhGQQQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VhtUQQpEfKju6yyTDWBvg" name="provides Deterioration Detection" type="_9VhGTAQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <interfaceRealization xmi:id="_9VhtUAQpEfKju6yyTDWBvg" name="Deterioration Detection realization" client="_9VVgGgQpEfKju6yyTDWBvg" supplier="_9VhGTAQpEfKju6yyTDWBvg" contract="_9VhGTAQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9VVgHAQpEfKju6yyTDWBvg" name="Calculate_Score"/>
+        <ownedOperation xmi:id="_9VVgHQQpEfKju6yyTDWBvg" name="Raise_Alert"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9VVgHgQpEfKju6yyTDWBvg" name="Deterioration Detection Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9VhGQQQpEfKju6yyTDWBvg" name="IVitalSignsCollection">
+        <ownedOperation xmi:id="_9VhGQgQpEfKju6yyTDWBvg" name="Collect_Vitals"/>
+        <ownedOperation xmi:id="_9VhGQwQpEfKju6yyTDWBvg" name="Stream_Vitals"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9VhGTAQpEfKju6yyTDWBvg" name="IDeteriorationDetection">
+        <ownedOperation xmi:id="_9VhGTQQpEfKju6yyTDWBvg" name="Calculate_Score"/>
+        <ownedOperation xmi:id="_9VhGTgQpEfKju6yyTDWBvg" name="Raise_Alert"/>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_9VUR8wQpEfKju6yyTDWBvg" name="Assembly">
+      <ownedAttribute xmi:id="_9VVgGQQpEfKju6yyTDWBvg" name="Vital Signs Collection" type="_9VVgEwQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VWHIQQpEfKju6yyTDWBvg" name="Deterioration Detection" type="_9VVgGgQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VWHJwQpEfKju6yyTDWBvg" name="Clinician Interface" type="_9VWHIgQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VWHLgQpEfKju6yyTDWBvg" name="Bed Management" type="_9VWHKAQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VWuNQQpEfKju6yyTDWBvg" name="Emergency Service" type="_9VWHLwQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VWuPAQpEfKju6yyTDWBvg" name="Alert Confirmation" type="_9VWuNgQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VWuQwQpEfKju6yyTDWBvg" name="Care Handover" type="_9VWuPQQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VXVRAQpEfKju6yyTDWBvg" name="Medication History" type="_9VWuRAQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9Vf4JAQpEfKju6yyTDWBvg" name="Patient Record" type="_9VXVRQQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VgfMQQpEfKju6yyTDWBvg" name="Traffic Information Service" type="_9Vf4JQQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VgfNwQpEfKju6yyTDWBvg" name="Fast Route Information" type="_9VgfMgQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VhGQAQpEfKju6yyTDWBvg" name="Traffic Signal Control" type="_9VgfOAQpEfKju6yyTDWBvg"/>
+      <ownedConnector xmi:id="_9VhGSQQpEfKju6yyTDWBvg" name="Deterioration Detection to Vital Signs Collection">
+        <end xmi:id="_9VhGSgQpEfKju6yyTDWBvg" partWithPort="_9VWHIQQpEfKju6yyTDWBvg" role="_9VhGRwQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9VhGSwQpEfKju6yyTDWBvg" partWithPort="_9VVgGQQpEfKju6yyTDWBvg" role="_9VhGRQQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9VhtVQQpEfKju6yyTDWBvg" name="Alert Confirmation to Deterioration Detection">
+        <end xmi:id="_9VhtVgQpEfKju6yyTDWBvg" partWithPort="_9VWuPAQpEfKju6yyTDWBvg" role="_9VhtUwQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9VhtVwQpEfKju6yyTDWBvg" partWithPort="_9VWHIQQpEfKju6yyTDWBvg" role="_9VhtUQQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9ViUYgQpEfKju6yyTDWBvg" name="Clinician Interface to Alert Confirmation">
+        <end xmi:id="_9ViUYwQpEfKju6yyTDWBvg" partWithPort="_9VWHJwQpEfKju6yyTDWBvg" role="_9ViUYAQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9ViUZAQpEfKju6yyTDWBvg" partWithPort="_9VWuPAQpEfKju6yyTDWBvg" role="_9VhtXAQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9ViUbQQpEfKju6yyTDWBvg" name="Alert Confirmation to Bed Management">
+        <end xmi:id="_9ViUbgQpEfKju6yyTDWBvg" partWithPort="_9VWuPAQpEfKju6yyTDWBvg" role="_9ViUawQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9ViUbwQpEfKju6yyTDWBvg" partWithPort="_9VWHLgQpEfKju6yyTDWBvg" role="_9ViUaQQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9Vi7cwQpEfKju6yyTDWBvg" name="Alert Confirmation to Emergency Service">
+        <end xmi:id="_9Vi7dAQpEfKju6yyTDWBvg" partWithPort="_9VWuPAQpEfKju6yyTDWBvg" role="_9Vi7cQQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9Vi7dQQpEfKju6yyTDWBvg" partWithPort="_9VWuNQQpEfKju6yyTDWBvg" role="_9ViUdgQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9Vi7fgQpEfKju6yyTDWBvg" name="Alert Confirmation to Care Handover">
+        <end xmi:id="_9Vi7fwQpEfKju6yyTDWBvg" partWithPort="_9VWuPAQpEfKju6yyTDWBvg" role="_9Vi7fAQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9Vi7gAQpEfKju6yyTDWBvg" partWithPort="_9VWuQwQpEfKju6yyTDWBvg" role="_9Vi7egQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9VjihAQpEfKju6yyTDWBvg" name="Care Handover to Patient Record">
+        <end xmi:id="_9VjihQQpEfKju6yyTDWBvg" partWithPort="_9VWuQwQpEfKju6yyTDWBvg" role="_9VjiggQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9VjihgQpEfKju6yyTDWBvg" partWithPort="_9Vf4JAQpEfKju6yyTDWBvg" role="_9VjigAQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9VjijgQpEfKju6yyTDWBvg" name="Care Handover to Medication History">
+        <end xmi:id="_9VjijwQpEfKju6yyTDWBvg" partWithPort="_9VWuQwQpEfKju6yyTDWBvg" role="_9VjijAQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9VjikAQpEfKju6yyTDWBvg" partWithPort="_9VXVRAQpEfKju6yyTDWBvg" role="_9VjiigQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9VkJkgQpEfKju6yyTDWBvg" name="Care Handover to Vital Signs Collection">
+        <end xmi:id="_9VkJkwQpEfKju6yyTDWBvg" partWithPort="_9VWuQwQpEfKju6yyTDWBvg" role="_9VkJkAQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9VkJlAQpEfKju6yyTDWBvg" partWithPort="_9VVgGQQpEfKju6yyTDWBvg" role="_9VhGRQQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9VkJnAQpEfKju6yyTDWBvg" name="Emergency Service to Traffic Information Service">
+        <end xmi:id="_9VkJnQQpEfKju6yyTDWBvg" partWithPort="_9VWuNQQpEfKju6yyTDWBvg" role="_9VkJmgQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9VkJngQpEfKju6yyTDWBvg" partWithPort="_9VgfMQQpEfKju6yyTDWBvg" role="_9VkJmAQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9VkwowQpEfKju6yyTDWBvg" name="Emergency Service to Fast Route Information">
+        <end xmi:id="_9VkwpAQpEfKju6yyTDWBvg" partWithPort="_9VWuNQQpEfKju6yyTDWBvg" role="_9VkwoQQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9VkwpQQpEfKju6yyTDWBvg" partWithPort="_9VgfNwQpEfKju6yyTDWBvg" role="_9VkJogQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9VkwrQQpEfKju6yyTDWBvg" name="Emergency Service to Traffic Signal Control">
+        <end xmi:id="_9VkwrgQpEfKju6yyTDWBvg" partWithPort="_9VWuNQQpEfKju6yyTDWBvg" role="_9VkwqwQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9VkwrwQpEfKju6yyTDWBvg" partWithPort="_9VhGQAQpEfKju6yyTDWBvg" role="_9VkwqQQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_9VUR-AQpEfKju6yyTDWBvg" name="Hospital Cloud">
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VU5AQQpEfKju6yyTDWBvg" name="Hospital"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VWHIgQpEfKju6yyTDWBvg" name="Clinician Interface">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9ViUYAQpEfKju6yyTDWBvg" name="requires Alert Confirmation" type="_9VhtWAQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <ownedOperation xmi:id="_9VWHJAQpEfKju6yyTDWBvg" name="Submit_Decision"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9VWHJQQpEfKju6yyTDWBvg" name="Clinician Interface Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VWHKAQpEfKju6yyTDWBvg" name="Bed Management">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9ViUaQQpEfKju6yyTDWBvg" name="provides Bed Management" type="_9ViUZQQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <interfaceRealization xmi:id="_9ViUaAQpEfKju6yyTDWBvg" name="Bed Management realization" client="_9VWHKAQpEfKju6yyTDWBvg" supplier="_9ViUZQQpEfKju6yyTDWBvg" contract="_9ViUZQQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9VWHKgQpEfKju6yyTDWBvg" name="Check_Bed_Availability"/>
+        <ownedOperation xmi:id="_9VWHKwQpEfKju6yyTDWBvg" name="Reserve_Bed"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9VWHLAQpEfKju6yyTDWBvg" name="Bed Management Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VWuNgQpEfKju6yyTDWBvg" name="Alert Confirmation">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VhtUwQpEfKju6yyTDWBvg" name="requires Deterioration Detection" type="_9VhGTAQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VhtXAQpEfKju6yyTDWBvg" name="provides Alert Confirmation" type="_9VhtWAQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9ViUawQpEfKju6yyTDWBvg" name="requires Bed Management" type="_9ViUZQQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9Vi7cQQpEfKju6yyTDWBvg" name="requires Emergency Service" type="_9ViUcAQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9Vi7fAQpEfKju6yyTDWBvg" name="requires Care Handover" type="_9Vi7dgQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <interfaceRealization xmi:id="_9VhtWwQpEfKju6yyTDWBvg" name="Alert Confirmation realization" client="_9VWuNgQpEfKju6yyTDWBvg" supplier="_9VhtWAQpEfKju6yyTDWBvg" contract="_9VhtWAQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9VWuOAQpEfKju6yyTDWBvg" name="Receive_Alert"/>
+        <ownedOperation xmi:id="_9VWuOQQpEfKju6yyTDWBvg" name="Confirm_Emergency"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9VWuOgQpEfKju6yyTDWBvg" name="Alert Confirmation Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VWuPQQpEfKju6yyTDWBvg" name="Care Handover">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9Vi7egQpEfKju6yyTDWBvg" name="provides Care Handover" type="_9Vi7dgQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VjiggQpEfKju6yyTDWBvg" name="requires Patient Record" type="_9Vi7gQQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VjijAQpEfKju6yyTDWBvg" name="requires Medication History" type="_9VjihwQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VkJkAQpEfKju6yyTDWBvg" name="requires Vital Signs Collection" type="_9VhGQQQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <interfaceRealization xmi:id="_9Vi7eQQpEfKju6yyTDWBvg" name="Care Handover realization" client="_9VWuPQQpEfKju6yyTDWBvg" supplier="_9Vi7dgQpEfKju6yyTDWBvg" contract="_9Vi7dgQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9VWuPwQpEfKju6yyTDWBvg" name="Notify_Emergency_Team"/>
+        <ownedOperation xmi:id="_9VWuQAQpEfKju6yyTDWBvg" name="Receive_Live_Vitals"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9VWuQQQpEfKju6yyTDWBvg" name="Care Handover Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VXVRQQpEfKju6yyTDWBvg" name="Patient Record">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VjigAQpEfKju6yyTDWBvg" name="provides Patient Record" type="_9Vi7gQQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <interfaceRealization xmi:id="_9Vi7gwQpEfKju6yyTDWBvg" name="Patient Record realization" client="_9VXVRQQpEfKju6yyTDWBvg" supplier="_9Vi7gQQpEfKju6yyTDWBvg" contract="_9Vi7gQQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9Vf4IQQpEfKju6yyTDWBvg" name="Provide_Patient_Record"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9Vf4IgQpEfKju6yyTDWBvg" name="Patient Record Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9VhtWAQpEfKju6yyTDWBvg" name="IAlertConfirmation">
+        <ownedOperation xmi:id="_9VhtWQQpEfKju6yyTDWBvg" name="Receive_Alert"/>
+        <ownedOperation xmi:id="_9VhtWgQpEfKju6yyTDWBvg" name="Confirm_Emergency"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9ViUZQQpEfKju6yyTDWBvg" name="IBedManagement">
+        <ownedOperation xmi:id="_9ViUZgQpEfKju6yyTDWBvg" name="Check_Bed_Availability"/>
+        <ownedOperation xmi:id="_9ViUZwQpEfKju6yyTDWBvg" name="Reserve_Bed"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9Vi7dgQpEfKju6yyTDWBvg" name="ICareHandover">
+        <ownedOperation xmi:id="_9Vi7dwQpEfKju6yyTDWBvg" name="Notify_Emergency_Team"/>
+        <ownedOperation xmi:id="_9Vi7eAQpEfKju6yyTDWBvg" name="Receive_Live_Vitals"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9Vi7gQQpEfKju6yyTDWBvg" name="IPatientRecord">
+        <ownedOperation xmi:id="_9Vi7ggQpEfKju6yyTDWBvg" name="Provide_Patient_Record"/>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_9VU5AwQpEfKju6yyTDWBvg" name="Pharmacy Cloud">
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VU5BQQpEfKju6yyTDWBvg" name="Pharmacy"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VWuRAQpEfKju6yyTDWBvg" name="Medication History">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VjiigQpEfKju6yyTDWBvg" name="provides Medication History" type="_9VjihwQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <interfaceRealization xmi:id="_9VjiiQQpEfKju6yyTDWBvg" name="Medication History realization" client="_9VWuRAQpEfKju6yyTDWBvg" supplier="_9VjihwQpEfKju6yyTDWBvg" contract="_9VjihwQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9VXVQQQpEfKju6yyTDWBvg" name="Provide_Medication_History"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9VXVQgQpEfKju6yyTDWBvg" name="Medication History Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9VjihwQpEfKju6yyTDWBvg" name="IMedicationHistory">
+        <ownedOperation xmi:id="_9VjiiAQpEfKju6yyTDWBvg" name="Provide_Medication_History"/>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_9VU5BwQpEfKju6yyTDWBvg" name="Ambulance Cloud">
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VU5CQQpEfKju6yyTDWBvg" name="Ambulance"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VWHLwQpEfKju6yyTDWBvg" name="Emergency Service">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9ViUdgQpEfKju6yyTDWBvg" name="provides Emergency Service" type="_9ViUcAQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VkJmgQpEfKju6yyTDWBvg" name="requires Traffic Information Service" type="_9VkJlQQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VkwoQQpEfKju6yyTDWBvg" name="requires Fast Route Information" type="_9VkJnwQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VkwqwQpEfKju6yyTDWBvg" name="requires Traffic Signal Control" type="_9VkwpgQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <interfaceRealization xmi:id="_9ViUdQQpEfKju6yyTDWBvg" name="Emergency Service realization" client="_9VWHLwQpEfKju6yyTDWBvg" supplier="_9ViUcAQpEfKju6yyTDWBvg" contract="_9ViUcAQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9VWHMQQpEfKju6yyTDWBvg" name="Receive_Notification"/>
+        <ownedOperation xmi:id="_9VWuMAQpEfKju6yyTDWBvg" name="Request_Traffic_Info"/>
+        <ownedOperation xmi:id="_9VWuMQQpEfKju6yyTDWBvg" name="Request_Fast_Route_Info"/>
+        <ownedOperation xmi:id="_9VWuMgQpEfKju6yyTDWBvg" name="Traffic_Signal_Request"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9VWuMwQpEfKju6yyTDWBvg" name="Emergency Service Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9ViUcAQpEfKju6yyTDWBvg" name="IEmergencyService">
+        <ownedOperation xmi:id="_9ViUcQQpEfKju6yyTDWBvg" name="Receive_Notification"/>
+        <ownedOperation xmi:id="_9ViUcgQpEfKju6yyTDWBvg" name="Request_Traffic_Info"/>
+        <ownedOperation xmi:id="_9ViUcwQpEfKju6yyTDWBvg" name="Request_Fast_Route_Info"/>
+        <ownedOperation xmi:id="_9ViUdAQpEfKju6yyTDWBvg" name="Traffic_Signal_Request"/>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_9VU5CwQpEfKju6yyTDWBvg" name="Traffic Cloud">
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VU5DQQpEfKju6yyTDWBvg" name="Intelligent Traffic"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9Vf4JQQpEfKju6yyTDWBvg" name="Traffic Information Service">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VkJmAQpEfKju6yyTDWBvg" name="provides Traffic Information Service" type="_9VkJlQQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <interfaceRealization xmi:id="_9VkJlwQpEfKju6yyTDWBvg" name="Traffic Information Service realization" client="_9Vf4JQQpEfKju6yyTDWBvg" supplier="_9VkJlQQpEfKju6yyTDWBvg" contract="_9VkJlQQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9Vf4JwQpEfKju6yyTDWBvg" name="Provide_Traffic_Info"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9Vf4KAQpEfKju6yyTDWBvg" name="Traffic Information Service Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VgfMgQpEfKju6yyTDWBvg" name="Fast Route Information">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VkJogQpEfKju6yyTDWBvg" name="provides Fast Route Information" type="_9VkJnwQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <interfaceRealization xmi:id="_9VkJoQQpEfKju6yyTDWBvg" name="Fast Route Information realization" client="_9VgfMgQpEfKju6yyTDWBvg" supplier="_9VkJnwQpEfKju6yyTDWBvg" contract="_9VkJnwQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9VgfNAQpEfKju6yyTDWBvg" name="Provide_Fast_Route_Info"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9VgfNQQpEfKju6yyTDWBvg" name="Fast Route Information Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9VkJlQQpEfKju6yyTDWBvg" name="ITrafficInformationService">
+        <ownedOperation xmi:id="_9VkJlgQpEfKju6yyTDWBvg" name="Provide_Traffic_Info"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9VkJnwQpEfKju6yyTDWBvg" name="IFastRouteInformation">
+        <ownedOperation xmi:id="_9VkJoAQpEfKju6yyTDWBvg" name="Provide_Fast_Route_Info"/>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_9VVgEQQpEfKju6yyTDWBvg" name="Traffic Fog">
+      <packagedElement xmi:type="uml:Component" xmi:id="_9VgfOAQpEfKju6yyTDWBvg" name="Traffic Signal Control">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9VkwqQQpEfKju6yyTDWBvg" name="provides Traffic Signal Control" type="_9VkwpgQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <interfaceRealization xmi:id="_9VkwqAQpEfKju6yyTDWBvg" name="Traffic Signal Control realization" client="_9VgfOAQpEfKju6yyTDWBvg" supplier="_9VkwpgQpEfKju6yyTDWBvg" contract="_9VkwpgQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9VgfOgQpEfKju6yyTDWBvg" name="Operate_Signal"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9VgfOwQpEfKju6yyTDWBvg" name="Traffic Signal Control Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9VkwpgQpEfKju6yyTDWBvg" name="ITrafficSignalControl">
+        <ownedOperation xmi:id="_9VkwpwQpEfKju6yyTDWBvg" name="Operate_Signal"/>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_9VlXsAQpEfKju6yyTDWBvg" name="Emergency Patient Response">
+      <ownedAttribute xmi:type="uml:Port" xmi:id="_9VlXtgQpEfKju6yyTDWBvg" name="provides Emergency Patient Response" type="_9VlXsgQpEfKju6yyTDWBvg" aggregation="composite"/>
+      <ownedAttribute xmi:id="_9VlXuAQpEfKju6yyTDWBvg" name="Alert Confirmation" type="_9VWuNgQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VlXuQQpEfKju6yyTDWBvg" name="Emergency Service" type="_9VWHLwQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VlXugQpEfKju6yyTDWBvg" name="Bed Management" type="_9VWHKAQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VlXuwQpEfKju6yyTDWBvg" name="Care Handover" type="_9VWuPQQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VlXvAQpEfKju6yyTDWBvg" name="Patient Record" type="_9VXVRQQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9VlXvQQpEfKju6yyTDWBvg" name="Medication History" type="_9VWuRAQpEfKju6yyTDWBvg"/>
+      <interfaceRealization xmi:id="_9VlXswQpEfKju6yyTDWBvg" name="Emergency Patient Response realization" client="_9VlXsAQpEfKju6yyTDWBvg" supplier="_9VlXsgQpEfKju6yyTDWBvg" contract="_9VlXsgQpEfKju6yyTDWBvg"/>
+      <ownedOperation xmi:id="_9VlXtQQpEfKju6yyTDWBvg" name="Start_Emergency_Patient_Response"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9Vl-wAQpEfKju6yyTDWBvg" name="Response Choreographer"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9Vl-wgQpEfKju6yyTDWBvg" name="Response Fault Handler"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9Vl-xAQpEfKju6yyTDWBvg" name="Response Conflict Analyzer"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Interface" xmi:id="_9VlXsgQpEfKju6yyTDWBvg" name="IEmergencyPatientResponse">
+      <ownedOperation xmi:id="_9VlXtAQpEfKju6yyTDWBvg" name="Start_Emergency_Patient_Response"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_9Vl-xgQpEfKju6yyTDWBvg" name="Wearable"/>
+    <packagedElement xmi:type="uml:Usage" xmi:id="_9Vl-yAQpEfKju6yyTDWBvg" name="Wearable vitals" client="_9Vl-xgQpEfKju6yyTDWBvg" supplier="_9VVgEwQpEfKju6yyTDWBvg"/>
+    <packagedElement xmi:type="uml:Component" xmi:id="_9Vl-yQQpEfKju6yyTDWBvg" name="Ambulance Monitor"/>
+    <packagedElement xmi:type="uml:Usage" xmi:id="_9Vl-ywQpEfKju6yyTDWBvg" name="Ambulance Monitor vitals" client="_9Vl-yQQpEfKju6yyTDWBvg" supplier="_9VVgEwQpEfKju6yyTDWBvg"/>
+    <packagedElement xmi:type="uml:Component" xmi:id="_9Vl-zAQpEfKju6yyTDWBvg" name="Road Sensors"/>
+    <packagedElement xmi:type="uml:Usage" xmi:id="_9Vml0QQpEfKju6yyTDWBvg" name="Road Sensors traffic" client="_9Vl-zAQpEfKju6yyTDWBvg" supplier="_9Vf4JQQpEfKju6yyTDWBvg"/>
+    <profileApplication xmi:id="_9VUR8QQpEfKju6yyTDWBvg">
+      <eAnnotations xmi:id="_9VUR8gQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="MUP-4-IoT-SoS.profile.uml#_9SFXwQQpEfKju6yyTDWBvg"/>
+      </eAnnotations>
+      <appliedProfile href="MUP-4-IoT-SoS.profile.uml#_9Rb3gAQpEfKju6yyTDWBvg"/>
+    </profileApplication>
+  </uml:Model>
+  <MUP4IoTSoS:Fog xmi:id="_9VUR9QQpEfKju6yyTDWBvg" base_Package="_9VUR9AQpEfKju6yyTDWBvg" uri="urn:example:home-gateway-fog" provides="_9VVgFAQpEfKju6yyTDWBvg _9VVgGwQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:System xmi:id="_9VUR9wQpEfKju6yyTDWBvg" base_Component="_9VUR9gQpEfKju6yyTDWBvg" owner="Home-care provider" device="_9Vl-xwQpEfKju6yyTDWBvg _9Vl-ygQpEfKju6yyTDWBvg" microservice="_9VVgFAQpEfKju6yyTDWBvg _9VVgGwQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Cloud xmi:id="_9VU5AAQpEfKju6yyTDWBvg" base_Package="_9VUR-AQpEfKju6yyTDWBvg" uri="urn:example:hospital-cloud" provides="_9VWHIwQpEfKju6yyTDWBvg _9VWHKQQpEfKju6yyTDWBvg _9VWuNwQpEfKju6yyTDWBvg _9VWuPgQpEfKju6yyTDWBvg _9Vf4IAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:System xmi:id="_9VU5AgQpEfKju6yyTDWBvg" base_Component="_9VU5AQQpEfKju6yyTDWBvg" owner="Hospital operator" microservice="_9VWHIwQpEfKju6yyTDWBvg _9VWHKQQpEfKju6yyTDWBvg _9VWuNwQpEfKju6yyTDWBvg _9VWuPgQpEfKju6yyTDWBvg _9Vf4IAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Cloud xmi:id="_9VU5BAQpEfKju6yyTDWBvg" base_Package="_9VU5AwQpEfKju6yyTDWBvg" uri="urn:example:pharmacy-cloud" provides="_9VXVQAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:System xmi:id="_9VU5BgQpEfKju6yyTDWBvg" base_Component="_9VU5BQQpEfKju6yyTDWBvg" owner="Pharmacy operator" microservice="_9VXVQAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Cloud xmi:id="_9VU5CAQpEfKju6yyTDWBvg" base_Package="_9VU5BwQpEfKju6yyTDWBvg" uri="urn:example:ambulance-cloud" provides="_9VWHMAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:System xmi:id="_9VU5CgQpEfKju6yyTDWBvg" base_Component="_9VU5CQQpEfKju6yyTDWBvg" owner="Ambulance authority" microservice="_9VWHMAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Cloud xmi:id="_9VU5DAQpEfKju6yyTDWBvg" base_Package="_9VU5CwQpEfKju6yyTDWBvg" uri="urn:example:traffic-cloud" provides="_9Vf4JgQpEfKju6yyTDWBvg _9VgfMwQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:System xmi:id="_9VVgEAQpEfKju6yyTDWBvg" base_Component="_9VU5DQQpEfKju6yyTDWBvg" owner="City traffic authority" device="_9Vml0AQpEfKju6yyTDWBvg" microservice="_9Vf4JgQpEfKju6yyTDWBvg _9VgfMwQpEfKju6yyTDWBvg _9VgfOQQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Fog xmi:id="_9VVgEgQpEfKju6yyTDWBvg" base_Package="_9VVgEQQpEfKju6yyTDWBvg" uri="urn:example:traffic-fog" provides="_9VgfOQQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9VVgFAQpEfKju6yyTDWBvg" base_Component="_9VVgEwQpEfKju6yyTDWBvg" responseTime="50" wcet="100" port="_9VhGRgQpEfKju6yyTDWBvg" faultHandler="_9VVgGAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9VVgGAQpEfKju6yyTDWBvg" base_Component="_9VVgFwQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9VVgGwQpEfKju6yyTDWBvg" base_Component="_9VVgGgQpEfKju6yyTDWBvg" responseTime="100" wcet="200" port="_9VhGSAQpEfKju6yyTDWBvg _9VhtUgQpEfKju6yyTDWBvg" faultHandler="_9VWHIAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9VWHIAQpEfKju6yyTDWBvg" base_Component="_9VVgHgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9VWHIwQpEfKju6yyTDWBvg" base_Component="_9VWHIgQpEfKju6yyTDWBvg" responseTime="50" wcet="100" port="_9ViUYQQpEfKju6yyTDWBvg" faultHandler="_9VWHJgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9VWHJgQpEfKju6yyTDWBvg" base_Component="_9VWHJQQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9VWHKQQpEfKju6yyTDWBvg" base_Component="_9VWHKAQpEfKju6yyTDWBvg" responseTime="150" wcet="300" port="_9ViUagQpEfKju6yyTDWBvg" faultHandler="_9VWHLQQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9VWHLQQpEfKju6yyTDWBvg" base_Component="_9VWHLAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9VWHMAQpEfKju6yyTDWBvg" base_Component="_9VWHLwQpEfKju6yyTDWBvg" responseTime="100" wcet="200" port="_9Vi7cAQpEfKju6yyTDWBvg _9VkJmwQpEfKju6yyTDWBvg _9VkwogQpEfKju6yyTDWBvg _9VkwrAQpEfKju6yyTDWBvg" faultHandler="_9VWuNAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9VWuNAQpEfKju6yyTDWBvg" base_Component="_9VWuMwQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9VWuNwQpEfKju6yyTDWBvg" base_Component="_9VWuNgQpEfKju6yyTDWBvg" responseTime="100" wcet="200" port="_9VhtVAQpEfKju6yyTDWBvg _9VhtXQQpEfKju6yyTDWBvg _9ViUbAQpEfKju6yyTDWBvg _9Vi7cgQpEfKju6yyTDWBvg _9Vi7fQQpEfKju6yyTDWBvg" faultHandler="_9VWuOwQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9VWuOwQpEfKju6yyTDWBvg" base_Component="_9VWuOgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9VWuPgQpEfKju6yyTDWBvg" base_Component="_9VWuPQQpEfKju6yyTDWBvg" responseTime="100" wcet="200" port="_9Vi7ewQpEfKju6yyTDWBvg _9VjigwQpEfKju6yyTDWBvg _9VjijQQpEfKju6yyTDWBvg _9VkJkQQpEfKju6yyTDWBvg" faultHandler="_9VWuQgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9VWuQgQpEfKju6yyTDWBvg" base_Component="_9VWuQQQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9VXVQAQpEfKju6yyTDWBvg" base_Component="_9VWuRAQpEfKju6yyTDWBvg" responseTime="200" wcet="400" port="_9VjiiwQpEfKju6yyTDWBvg" faultHandler="_9VXVQwQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9VXVQwQpEfKju6yyTDWBvg" base_Component="_9VXVQgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9Vf4IAQpEfKju6yyTDWBvg" base_Component="_9VXVRQQpEfKju6yyTDWBvg" responseTime="200" wcet="400" port="_9VjigQQpEfKju6yyTDWBvg" faultHandler="_9Vf4IwQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9Vf4IwQpEfKju6yyTDWBvg" base_Component="_9Vf4IgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9Vf4JgQpEfKju6yyTDWBvg" base_Component="_9Vf4JQQpEfKju6yyTDWBvg" responseTime="200" wcet="400" port="_9VkJmQQpEfKju6yyTDWBvg" faultHandler="_9VgfMAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9VgfMAQpEfKju6yyTDWBvg" base_Component="_9Vf4KAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9VgfMwQpEfKju6yyTDWBvg" base_Component="_9VgfMgQpEfKju6yyTDWBvg" responseTime="150" wcet="300" port="_9VkwoAQpEfKju6yyTDWBvg" faultHandler="_9VgfNgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9VgfNgQpEfKju6yyTDWBvg" base_Component="_9VgfNQQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9VgfOQQpEfKju6yyTDWBvg" base_Component="_9VgfOAQpEfKju6yyTDWBvg" responseTime="180" wcet="350" port="_9VkwqgQpEfKju6yyTDWBvg" faultHandler="_9VgfPAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9VgfPAQpEfKju6yyTDWBvg" base_Component="_9VgfOwQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Provided xmi:id="_9VhGRgQpEfKju6yyTDWBvg" base_Port="_9VhGRQQpEfKju6yyTDWBvg" communicationStyle="Streaming" protocol="MQTT"/>
+  <MUP4IoTSoS:Required xmi:id="_9VhGSAQpEfKju6yyTDWBvg" base_Port="_9VhGRwQpEfKju6yyTDWBvg" communicationStyle="Streaming" protocol="MQTT"/>
+  <MUP4IoTSoS:Provided xmi:id="_9VhtUgQpEfKju6yyTDWBvg" base_Port="_9VhtUQQpEfKju6yyTDWBvg" communicationStyle="Asynchronous" protocol="MQTT"/>
+  <MUP4IoTSoS:Required xmi:id="_9VhtVAQpEfKju6yyTDWBvg" base_Port="_9VhtUwQpEfKju6yyTDWBvg" communicationStyle="Asynchronous" protocol="MQTT"/>
+  <MUP4IoTSoS:Provided xmi:id="_9VhtXQQpEfKju6yyTDWBvg" base_Port="_9VhtXAQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9ViUYQQpEfKju6yyTDWBvg" base_Port="_9ViUYAQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Provided xmi:id="_9ViUagQpEfKju6yyTDWBvg" base_Port="_9ViUaQQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9ViUbAQpEfKju6yyTDWBvg" base_Port="_9ViUawQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Provided xmi:id="_9Vi7cAQpEfKju6yyTDWBvg" base_Port="_9ViUdgQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9Vi7cgQpEfKju6yyTDWBvg" base_Port="_9Vi7cQQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Provided xmi:id="_9Vi7ewQpEfKju6yyTDWBvg" base_Port="_9Vi7egQpEfKju6yyTDWBvg" communicationStyle="Asynchronous" protocol="AMQP"/>
+  <MUP4IoTSoS:Required xmi:id="_9Vi7fQQpEfKju6yyTDWBvg" base_Port="_9Vi7fAQpEfKju6yyTDWBvg" communicationStyle="Asynchronous" protocol="AMQP"/>
+  <MUP4IoTSoS:Provided xmi:id="_9VjigQQpEfKju6yyTDWBvg" base_Port="_9VjigAQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9VjigwQpEfKju6yyTDWBvg" base_Port="_9VjiggQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Provided xmi:id="_9VjiiwQpEfKju6yyTDWBvg" base_Port="_9VjiigQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9VjijQQpEfKju6yyTDWBvg" base_Port="_9VjijAQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9VkJkQQpEfKju6yyTDWBvg" base_Port="_9VkJkAQpEfKju6yyTDWBvg" communicationStyle="Streaming" protocol="MQTT"/>
+  <MUP4IoTSoS:Provided xmi:id="_9VkJmQQpEfKju6yyTDWBvg" base_Port="_9VkJmAQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9VkJmwQpEfKju6yyTDWBvg" base_Port="_9VkJmgQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Provided xmi:id="_9VkwoAQpEfKju6yyTDWBvg" base_Port="_9VkJogQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9VkwogQpEfKju6yyTDWBvg" base_Port="_9VkwoQQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Provided xmi:id="_9VkwqgQpEfKju6yyTDWBvg" base_Port="_9VkwqQQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9VkwrAQpEfKju6yyTDWBvg" base_Port="_9VkwqwQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:CompositeService xmi:id="_9VlXsQQpEfKju6yyTDWBvg" base_Component="_9VlXsAQpEfKju6yyTDWBvg" responseTime="850" wcet="1700" port="_9VlXtwQpEfKju6yyTDWBvg" member="_9VWuNwQpEfKju6yyTDWBvg _9VWHMAQpEfKju6yyTDWBvg _9VWHKQQpEfKju6yyTDWBvg _9VWuPgQpEfKju6yyTDWBvg _9Vf4IAQpEfKju6yyTDWBvg _9VXVQAQpEfKju6yyTDWBvg" faultHandler="_9Vl-wwQpEfKju6yyTDWBvg" choreographer="_9Vl-wQQpEfKju6yyTDWBvg" analyzer="_9Vl-xQQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Provided xmi:id="_9VlXtwQpEfKju6yyTDWBvg" base_Port="_9VlXtgQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Choreographer xmi:id="_9Vl-wQQpEfKju6yyTDWBvg" base_Component="_9Vl-wAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9Vl-wwQpEfKju6yyTDWBvg" base_Component="_9Vl-wgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:EmergentBehaviorAnalyzer xmi:id="_9Vl-xQQpEfKju6yyTDWBvg" base_Component="_9Vl-xAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Device xmi:id="_9Vl-xwQpEfKju6yyTDWBvg" base_Component="_9Vl-xgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Device xmi:id="_9Vl-ygQpEfKju6yyTDWBvg" base_Component="_9Vl-yQQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Device xmi:id="_9Vml0AQpEfKju6yyTDWBvg" base_Component="_9Vl-zAQpEfKju6yyTDWBvg"/>
+</xmi:XMI>

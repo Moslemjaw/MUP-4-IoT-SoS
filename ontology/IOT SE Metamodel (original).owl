@@ -1,0 +1,260 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.semanticweb.org/usmanahmed/ontologies/2025/10/untitled-ontology-42"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://www.semanticweb.org/usmanahmed/ontologies/2025/10/untitled-ontology-42">
+    <Prefix name="" IRI="http://www.semanticweb.org/usmanahmed/ontologies/2025/10/untitled-ontology-42#"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Declaration>
+        <Class IRI="#CLOUD"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Choreogragher"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Composite_Service"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#DEVICES"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Emergent_Behavior_Analyzer"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#FOG"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Fault_Handler"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#MICROSERVICES"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Provided"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Required"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SERVICE_PORT"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SERVICE_PROVIDER"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SYSTEM"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Simple_Service"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#canBe"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#has"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#isRepresentedBy"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#provides"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#uses"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#Response_Time"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#WCET"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Device"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Microservice"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Provided_Service"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Required_Service"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Service_Port"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Service_Provider"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#System"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="#CLOUD"/>
+        <Class IRI="#SERVICE_PROVIDER"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Choreogragher"/>
+        <Class IRI="#Composite_Service"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Composite_Service"/>
+        <Class IRI="#MICROSERVICES"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Emergent_Behavior_Analyzer"/>
+        <Class IRI="#Composite_Service"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#FOG"/>
+        <Class IRI="#SERVICE_PROVIDER"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Fault_Handler"/>
+        <Class IRI="#Composite_Service"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Fault_Handler"/>
+        <Class IRI="#Simple_Service"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Provided"/>
+        <Class IRI="#SERVICE_PORT"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Required"/>
+        <Class IRI="#SERVICE_PORT"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Simple_Service"/>
+        <Class IRI="#MICROSERVICES"/>
+    </SubClassOf>
+    <ClassAssertion>
+        <Class IRI="#DEVICES"/>
+        <NamedIndividual IRI="#Device"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#MICROSERVICES"/>
+        <NamedIndividual IRI="#Microservice"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Provided"/>
+        <NamedIndividual IRI="#Provided_Service"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Required"/>
+        <NamedIndividual IRI="#Required_Service"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#SERVICE_PROVIDER"/>
+        <NamedIndividual IRI="#Service_Provider"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#SYSTEM"/>
+        <NamedIndividual IRI="#System"/>
+    </ClassAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#uses"/>
+        <NamedIndividual IRI="#Microservice"/>
+        <NamedIndividual IRI="#Microservice"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#canBe"/>
+        <NamedIndividual IRI="#Service_Port"/>
+        <NamedIndividual IRI="#Provided_Service"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#canBe"/>
+        <NamedIndividual IRI="#Service_Port"/>
+        <NamedIndividual IRI="#Required_Service"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#provides"/>
+        <NamedIndividual IRI="#Service_Provider"/>
+        <NamedIndividual IRI="#Microservice"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#has"/>
+        <NamedIndividual IRI="#System"/>
+        <NamedIndividual IRI="#Device"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#isRepresentedBy"/>
+        <NamedIndividual IRI="#System"/>
+        <NamedIndividual IRI="#Microservice"/>
+    </ObjectPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#Response_Time"/>
+        <AnonymousIndividual nodeID="_:genid2147483648"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#int"></Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#WCET"/>
+        <AnonymousIndividual nodeID="_:genid2147483648"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#int"></Literal>
+    </DataPropertyAssertion>
+    <FunctionalObjectProperty>
+        <ObjectProperty IRI="#provides"/>
+    </FunctionalObjectProperty>
+    <FunctionalObjectProperty>
+        <ObjectProperty IRI="#uses"/>
+    </FunctionalObjectProperty>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#canBe"/>
+        <Class IRI="#SERVICE_PORT"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#has"/>
+        <Class IRI="#SYSTEM"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#provides"/>
+        <Class IRI="#SERVICE_PROVIDER"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#uses"/>
+        <Class IRI="#MICROSERVICES"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#canBe"/>
+        <Class IRI="#Provided"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#canBe"/>
+        <Class IRI="#Required"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#has"/>
+        <Class IRI="#DEVICES"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#provides"/>
+        <Class IRI="#MICROSERVICES"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#uses"/>
+        <Class IRI="#MICROSERVICES"/>
+    </ObjectPropertyRange>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#MICROSERVICES</IRI>
+        <AnonymousIndividual nodeID="_:genid2147483648"/>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SERVICE_PORT</IRI>
+        <Literal>Service Application Programming Interface (API)</Literal>
+    </AnnotationAssertion>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 4.5.6.2018-09-06T00:27:41Z) https://github.com/owlcs/owlapi -->
+

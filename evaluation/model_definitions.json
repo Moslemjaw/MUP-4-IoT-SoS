@@ -1,0 +1,579 @@
+{
+  "services": {
+    "Crime Detection": {
+      "rt": 300,
+      "wcet": 600,
+      "provider": "Crime Prevention Cloud",
+      "ops": [
+        "Crime_Detection",
+        "Alert_Police"
+      ]
+    },
+    "Protection Service": {
+      "rt": 100,
+      "wcet": 200,
+      "provider": "Police Cloud",
+      "ops": [
+        "Receive_Notification",
+        "Request_Traffic_Info",
+        "Request_Fast_Route_Info",
+        "Traffic_Signal_Request"
+      ]
+    },
+    "Traffic Information Service": {
+      "rt": 200,
+      "wcet": 400,
+      "provider": "Traffic Cloud",
+      "ops": [
+        "Provide_Traffic_Info"
+      ]
+    },
+    "Fast Route Information": {
+      "rt": 150,
+      "wcet": 300,
+      "provider": "Traffic Cloud",
+      "ops": [
+        "Provide_Fast_Route_Info"
+      ]
+    },
+    "Parking Space Information": {
+      "rt": 150,
+      "wcet": 300,
+      "provider": "Traffic Cloud",
+      "ops": [
+        "Provide_Parking_Space_Info"
+      ]
+    },
+    "Transport Information": {
+      "rt": 250,
+      "wcet": 500,
+      "provider": "Traffic Cloud",
+      "ops": [
+        "Provide_Transport_Info"
+      ]
+    },
+    "Smartphone Safety": {
+      "rt": 200,
+      "wcet": 400,
+      "provider": "Crime Prevention Cloud",
+      "ops": [
+        "Location_Tracking",
+        "Alert_Police"
+      ]
+    },
+    "Traffic Signal Control": {
+      "rt": 180,
+      "wcet": 350,
+      "provider": "Traffic Fog",
+      "ops": [
+        "Operate_Signal"
+      ]
+    },
+    "Emergency Service": {
+      "rt": 100,
+      "wcet": 200,
+      "provider": "Ambulance Cloud",
+      "ops": [
+        "Receive_Notification",
+        "Request_Traffic_Info",
+        "Request_Fast_Route_Info",
+        "Traffic_Signal_Request"
+      ]
+    },
+    "Parking Space Information Interface": {
+      "rt": 50,
+      "wcet": 100,
+      "provider": "Traffic Cloud",
+      "ops": [
+        "Request_Parking_Space_Info"
+      ]
+    },
+    "Transport Information Interface": {
+      "rt": 50,
+      "wcet": 100,
+      "provider": "Traffic Cloud",
+      "ops": [
+        "Request_Transport_Info"
+      ]
+    },
+    "Smartphone Safety Interface": {
+      "rt": 50,
+      "wcet": 100,
+      "provider": "Crime Prevention Cloud",
+      "ops": [
+        "Sends_realtime_location"
+      ]
+    },
+    "Vital Signs Collection": {
+      "rt": 50,
+      "wcet": 100,
+      "provider": "Home Gateway Fog",
+      "ops": [
+        "Collect_Vitals",
+        "Stream_Vitals"
+      ]
+    },
+    "Deterioration Detection": {
+      "rt": 100,
+      "wcet": 200,
+      "provider": "Home Gateway Fog",
+      "ops": [
+        "Calculate_Score",
+        "Raise_Alert"
+      ]
+    },
+    "Clinician Interface": {
+      "rt": 50,
+      "wcet": 100,
+      "provider": "Hospital Cloud",
+      "ops": [
+        "Submit_Decision"
+      ]
+    },
+    "Alert Confirmation": {
+      "rt": 100,
+      "wcet": 200,
+      "provider": "Hospital Cloud",
+      "ops": [
+        "Receive_Alert",
+        "Confirm_Emergency"
+      ]
+    },
+    "Bed Management": {
+      "rt": 150,
+      "wcet": 300,
+      "provider": "Hospital Cloud",
+      "ops": [
+        "Check_Bed_Availability",
+        "Reserve_Bed"
+      ]
+    },
+    "Care Handover": {
+      "rt": 100,
+      "wcet": 200,
+      "provider": "Hospital Cloud",
+      "ops": [
+        "Notify_Emergency_Team",
+        "Receive_Live_Vitals"
+      ]
+    },
+    "Patient Record": {
+      "rt": 200,
+      "wcet": 400,
+      "provider": "Hospital Cloud",
+      "ops": [
+        "Provide_Patient_Record"
+      ]
+    },
+    "Medication History": {
+      "rt": 200,
+      "wcet": 400,
+      "provider": "Pharmacy Cloud",
+      "ops": [
+        "Provide_Medication_History"
+      ]
+    }
+  },
+  "providers": {
+    "Crime Prevention Cloud": {
+      "kind": "Cloud",
+      "system": "Crime Prevention",
+      "owner": "Crime prevention agency"
+    },
+    "Police Cloud": {
+      "kind": "Cloud",
+      "system": "Police",
+      "owner": "Police authority"
+    },
+    "Traffic Cloud": {
+      "kind": "Cloud",
+      "system": "Intelligent Traffic",
+      "owner": "City traffic authority"
+    },
+    "Traffic Fog": {
+      "kind": "Fog",
+      "system": "Intelligent Traffic",
+      "owner": "City traffic authority"
+    },
+    "Ambulance Cloud": {
+      "kind": "Cloud",
+      "system": "Ambulance",
+      "owner": "Ambulance authority"
+    },
+    "Home Gateway Fog": {
+      "kind": "Fog",
+      "system": "Remote Patient Monitoring",
+      "owner": "Home-care provider"
+    },
+    "Hospital Cloud": {
+      "kind": "Cloud",
+      "system": "Hospital",
+      "owner": "Hospital operator"
+    },
+    "Pharmacy Cloud": {
+      "kind": "Cloud",
+      "system": "Pharmacy",
+      "owner": "Pharmacy operator"
+    }
+  },
+  "models": [
+    {
+      "name": "Figure 6 corrected Crime Prevention",
+      "services": [
+        "Crime Detection",
+        "Protection Service",
+        "Traffic Information Service",
+        "Fast Route Information"
+      ],
+      "providers": [
+        "Crime Prevention Cloud",
+        "Police Cloud",
+        "Traffic Cloud"
+      ],
+      "composite": {
+        "name": "Crime Prevention",
+        "members": [
+          "Crime Detection",
+          "Protection Service",
+          "Traffic Information Service",
+          "Fast Route Information"
+        ]
+      },
+      "parts": [
+        [
+          "Choreographer",
+          "Crime Choreographer"
+        ],
+        [
+          "Fault Handler",
+          "Crime Fault Handler"
+        ]
+      ],
+      "devices": [
+        {
+          "name": "Roadside Camera",
+          "service": "Crime Detection",
+          "data": "images"
+        }
+      ],
+      "links": [
+        {
+          "consumer": "Crime Detection",
+          "provider": "Protection Service",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Protection Service",
+          "provider": "Traffic Information Service",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Protection Service",
+          "provider": "Fast Route Information",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "name": "Figure 7 corrected Multiple Scenarios",
+      "services": [
+        "Parking Space Information Interface",
+        "Transport Information Interface",
+        "Smartphone Safety Interface",
+        "Parking Space Information",
+        "Transport Information",
+        "Smartphone Safety",
+        "Protection Service",
+        "Emergency Service",
+        "Traffic Signal Control"
+      ],
+      "providers": [
+        "Traffic Cloud",
+        "Crime Prevention Cloud",
+        "Police Cloud",
+        "Ambulance Cloud",
+        "Traffic Fog"
+      ],
+      "composite": null,
+      "parts": [],
+      "devices": [
+        {
+          "name": "Police Car Unit",
+          "service": "Protection Service",
+          "data": "location"
+        },
+        {
+          "name": "Ambulance Unit",
+          "service": "Emergency Service",
+          "data": "location"
+        },
+        {
+          "name": "Roadside Unit",
+          "service": "Traffic Signal Control",
+          "data": "signal state"
+        }
+      ],
+      "links": [
+        {
+          "consumer": "Parking Space Information Interface",
+          "provider": "Parking Space Information",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Transport Information Interface",
+          "provider": "Transport Information",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Smartphone Safety Interface",
+          "provider": "Smartphone Safety",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Smartphone Safety",
+          "provider": "Protection Service",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Protection Service",
+          "provider": "Traffic Signal Control",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Emergency Service",
+          "provider": "Traffic Signal Control",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "name": "Figure 8 corrected Lane Conflict",
+      "services": [
+        "Protection Service",
+        "Emergency Service",
+        "Traffic Signal Control"
+      ],
+      "providers": [
+        "Police Cloud",
+        "Ambulance Cloud",
+        "Traffic Fog"
+      ],
+      "composite": {
+        "name": "Lane Coordination",
+        "members": [
+          "Protection Service",
+          "Emergency Service",
+          "Traffic Signal Control"
+        ]
+      },
+      "parts": [
+        [
+          "Choreographer",
+          "Lane Choreographer"
+        ],
+        [
+          "Emergent Behavior Analyzer",
+          "Lane Conflict Analyzer"
+        ],
+        [
+          "Fault Handler",
+          "Lane Fault Handler"
+        ]
+      ],
+      "devices": [],
+      "links": [
+        {
+          "consumer": "Protection Service",
+          "provider": "Traffic Signal Control",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Emergency Service",
+          "provider": "Traffic Signal Control",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        }
+      ],
+      "rules": [
+        {
+          "Police request": "Close lane",
+          "Ambulance request": "Open lane",
+          "Lane condition": "Safe for ambulance",
+          "Decision": "Ambulance passes, then the lane closes"
+        },
+        {
+          "Police request": "Close lane",
+          "Ambulance request": "Open lane",
+          "Lane condition": "Unsafe for ambulance",
+          "Decision": "Lane closes, ambulance is rerouted"
+        },
+        {
+          "Police request": "Close lane",
+          "Ambulance request": "None",
+          "Lane condition": "Any",
+          "Decision": "Lane closes"
+        },
+        {
+          "Police request": "None",
+          "Ambulance request": "Open lane",
+          "Lane condition": "Any",
+          "Decision": "Lane opens"
+        }
+      ]
+    },
+    {
+      "name": "Figure 9 Healthcare Emergency Patient Response",
+      "services": [
+        "Vital Signs Collection",
+        "Deterioration Detection",
+        "Clinician Interface",
+        "Bed Management",
+        "Emergency Service",
+        "Alert Confirmation",
+        "Care Handover",
+        "Medication History",
+        "Patient Record",
+        "Traffic Information Service",
+        "Fast Route Information",
+        "Traffic Signal Control"
+      ],
+      "providers": [
+        "Home Gateway Fog",
+        "Hospital Cloud",
+        "Pharmacy Cloud",
+        "Ambulance Cloud",
+        "Traffic Cloud",
+        "Traffic Fog"
+      ],
+      "composite": {
+        "name": "Emergency Patient Response",
+        "members": [
+          "Alert Confirmation",
+          "Emergency Service",
+          "Bed Management",
+          "Care Handover",
+          "Patient Record",
+          "Medication History"
+        ]
+      },
+      "parts": [
+        [
+          "Choreographer",
+          "Response Choreographer"
+        ],
+        [
+          "Fault Handler",
+          "Response Fault Handler"
+        ],
+        [
+          "Emergent Behavior Analyzer",
+          "Response Conflict Analyzer"
+        ]
+      ],
+      "devices": [
+        {
+          "name": "Wearable",
+          "service": "Vital Signs Collection",
+          "data": "vitals"
+        },
+        {
+          "name": "Ambulance Monitor",
+          "service": "Vital Signs Collection",
+          "data": "vitals"
+        },
+        {
+          "name": "Road Sensors",
+          "service": "Traffic Information Service",
+          "data": "traffic"
+        }
+      ],
+      "links": [
+        {
+          "consumer": "Deterioration Detection",
+          "provider": "Vital Signs Collection",
+          "style": "Streaming",
+          "protocol": "MQTT"
+        },
+        {
+          "consumer": "Alert Confirmation",
+          "provider": "Deterioration Detection",
+          "style": "Asynchronous",
+          "protocol": "MQTT"
+        },
+        {
+          "consumer": "Clinician Interface",
+          "provider": "Alert Confirmation",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Alert Confirmation",
+          "provider": "Bed Management",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Alert Confirmation",
+          "provider": "Emergency Service",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Alert Confirmation",
+          "provider": "Care Handover",
+          "style": "Asynchronous",
+          "protocol": "AMQP"
+        },
+        {
+          "consumer": "Care Handover",
+          "provider": "Patient Record",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Care Handover",
+          "provider": "Medication History",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Care Handover",
+          "provider": "Vital Signs Collection",
+          "style": "Streaming",
+          "protocol": "MQTT"
+        },
+        {
+          "consumer": "Emergency Service",
+          "provider": "Traffic Information Service",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Emergency Service",
+          "provider": "Fast Route Information",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        },
+        {
+          "consumer": "Emergency Service",
+          "provider": "Traffic Signal Control",
+          "style": "Synchronous",
+          "protocol": "HTTP/REST"
+        }
+      ],
+      "rules": []
+    }
+  ]
+}

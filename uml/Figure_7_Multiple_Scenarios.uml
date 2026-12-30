@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:MUP4IoTSoS="http://github.com/Prof-Aziz/Software-Modelling-Framework/MUP-4-IoT-SoS/1.0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="http://github.com/Prof-Aziz/Software-Modelling-Framework/MUP-4-IoT-SoS/1.0 MUP-4-IoT-SoS.profile.uml#_9SFXwQQpEfKju6yyTDWBvg">
+  <uml:Model xmi:id="_9UfLgAQpEfKju6yyTDWBvg" name="Figure 7 Multiple Scenarios">
+    <packagedElement xmi:type="uml:Package" xmi:id="_9UfykgQpEfKju6yyTDWBvg" name="Traffic Cloud">
+      <packagedElement xmi:type="uml:Component" xmi:id="_9Ui14AQpEfKju6yyTDWBvg" name="Intelligent Traffic"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9Ujc9wQpEfKju6yyTDWBvg" name="Parking Space Information Interface">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9UmgQwQpEfKju6yyTDWBvg" name="requires Parking Space Information" type="_9Ul5PgQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <ownedOperation xmi:id="_9Ujc-QQpEfKju6yyTDWBvg" name="Request_Parking_Space_Info"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9Ujc-gQpEfKju6yyTDWBvg" name="Parking Space Information Interface Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9UkEAQQpEfKju6yyTDWBvg" name="Transport Information Interface">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9UnHVQQpEfKju6yyTDWBvg" name="requires Transport Information" type="_9UnHUAQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <ownedOperation xmi:id="_9UkEAwQpEfKju6yyTDWBvg" name="Request_Transport_Info"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9UkEBAQpEfKju6yyTDWBvg" name="Transport Information Interface Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9UkEDQQpEfKju6yyTDWBvg" name="Parking Space Information">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9UmgQQQpEfKju6yyTDWBvg" name="provides Parking Space Information" type="_9Ul5PgQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <interfaceRealization xmi:id="_9UmgQAQpEfKju6yyTDWBvg" name="Parking Space Information realization" client="_9UkEDQQpEfKju6yyTDWBvg" supplier="_9Ul5PgQpEfKju6yyTDWBvg" contract="_9Ul5PgQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9UkrEQQpEfKju6yyTDWBvg" name="Provide_Parking_Space_Info"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9UkrEgQpEfKju6yyTDWBvg" name="Parking Space Information Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9UkrFQQpEfKju6yyTDWBvg" name="Transport Information">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9UnHUwQpEfKju6yyTDWBvg" name="provides Transport Information" type="_9UnHUAQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <interfaceRealization xmi:id="_9UnHUgQpEfKju6yyTDWBvg" name="Transport Information realization" client="_9UkrFQQpEfKju6yyTDWBvg" supplier="_9UnHUAQpEfKju6yyTDWBvg" contract="_9UnHUAQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9UkrFwQpEfKju6yyTDWBvg" name="Provide_Transport_Info"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9UkrGAQpEfKju6yyTDWBvg" name="Transport Information Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9Ul5PgQpEfKju6yyTDWBvg" name="IParkingSpaceInformation">
+        <ownedOperation xmi:id="_9Ul5PwQpEfKju6yyTDWBvg" name="Provide_Parking_Space_Info"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9UnHUAQpEfKju6yyTDWBvg" name="ITransportInformation">
+        <ownedOperation xmi:id="_9UnHUQQpEfKju6yyTDWBvg" name="Provide_Transport_Info"/>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_9UfykQQpEfKju6yyTDWBvg" name="Assembly">
+      <ownedAttribute xmi:id="_9UkEAAQpEfKju6yyTDWBvg" name="Parking Space Information Interface" type="_9Ujc9wQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9UkEBgQpEfKju6yyTDWBvg" name="Transport Information Interface" type="_9UkEAQQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9UkEDAQpEfKju6yyTDWBvg" name="Smartphone Safety Interface" type="_9UkEBwQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9UkrFAQpEfKju6yyTDWBvg" name="Parking Space Information" type="_9UkEDQQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9UkrGgQpEfKju6yyTDWBvg" name="Transport Information" type="_9UkrFQQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9UlSJAQpEfKju6yyTDWBvg" name="Smartphone Safety" type="_9UkrGwQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9UlSLQQpEfKju6yyTDWBvg" name="Protection Service" type="_9UlSJQQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9Ul5NwQpEfKju6yyTDWBvg" name="Emergency Service" type="_9UlSLgQpEfKju6yyTDWBvg"/>
+      <ownedAttribute xmi:id="_9Ul5PQQpEfKju6yyTDWBvg" name="Traffic Signal Control" type="_9Ul5OAQpEfKju6yyTDWBvg"/>
+      <ownedConnector xmi:id="_9UmgRQQpEfKju6yyTDWBvg" name="Parking Space Information Interface to Parking Space Information">
+        <end xmi:id="_9UmgRgQpEfKju6yyTDWBvg" partWithPort="_9UkEAAQpEfKju6yyTDWBvg" role="_9UmgQwQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9UmgRwQpEfKju6yyTDWBvg" partWithPort="_9UkrFAQpEfKju6yyTDWBvg" role="_9UmgQQQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9UnHVwQpEfKju6yyTDWBvg" name="Transport Information Interface to Transport Information">
+        <end xmi:id="_9UnHWAQpEfKju6yyTDWBvg" partWithPort="_9UkEBgQpEfKju6yyTDWBvg" role="_9UnHVQQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9UnHWQQpEfKju6yyTDWBvg" partWithPort="_9UkrGgQpEfKju6yyTDWBvg" role="_9UnHUwQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9UnuYgQpEfKju6yyTDWBvg" name="Smartphone Safety Interface to Smartphone Safety">
+        <end xmi:id="_9UnuYwQpEfKju6yyTDWBvg" partWithPort="_9UkEDAQpEfKju6yyTDWBvg" role="_9UnuYAQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9UnuZAQpEfKju6yyTDWBvg" partWithPort="_9UlSJAQpEfKju6yyTDWBvg" role="_9UnHXgQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9UnubwQpEfKju6yyTDWBvg" name="Smartphone Safety to Protection Service">
+        <end xmi:id="_9UnucAQpEfKju6yyTDWBvg" partWithPort="_9UlSJAQpEfKju6yyTDWBvg" role="_9UnubQQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9UoVcAQpEfKju6yyTDWBvg" partWithPort="_9UlSLQQpEfKju6yyTDWBvg" role="_9UnuawQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9UoVeAQpEfKju6yyTDWBvg" name="Protection Service to Traffic Signal Control">
+        <end xmi:id="_9UoVeQQpEfKju6yyTDWBvg" partWithPort="_9UlSLQQpEfKju6yyTDWBvg" role="_9UoVdgQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9UoVegQpEfKju6yyTDWBvg" partWithPort="_9Ul5PQQpEfKju6yyTDWBvg" role="_9UoVdAQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+      <ownedConnector xmi:id="_9UoVfQQpEfKju6yyTDWBvg" name="Emergency Service to Traffic Signal Control">
+        <end xmi:id="_9UoVfgQpEfKju6yyTDWBvg" partWithPort="_9Ul5NwQpEfKju6yyTDWBvg" role="_9UoVewQpEfKju6yyTDWBvg"/>
+        <end xmi:id="_9Uo8gAQpEfKju6yyTDWBvg" partWithPort="_9Ul5PQQpEfKju6yyTDWBvg" role="_9UoVdAQpEfKju6yyTDWBvg"/>
+      </ownedConnector>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_9Ui14gQpEfKju6yyTDWBvg" name="Crime Prevention Cloud">
+      <packagedElement xmi:type="uml:Component" xmi:id="_9Ui15AQpEfKju6yyTDWBvg" name="Crime Prevention"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9UkEBwQpEfKju6yyTDWBvg" name="Smartphone Safety Interface">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9UnuYAQpEfKju6yyTDWBvg" name="requires Smartphone Safety" type="_9UnHWgQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <ownedOperation xmi:id="_9UkECQQpEfKju6yyTDWBvg" name="Sends_realtime_location"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9UkECgQpEfKju6yyTDWBvg" name="Smartphone Safety Interface Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9UkrGwQpEfKju6yyTDWBvg" name="Smartphone Safety">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9UnHXgQpEfKju6yyTDWBvg" name="provides Smartphone Safety" type="_9UnHWgQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9UnubQQpEfKju6yyTDWBvg" name="requires Protection Service" type="_9UnuZQQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <interfaceRealization xmi:id="_9UnHXQQpEfKju6yyTDWBvg" name="Smartphone Safety realization" client="_9UkrGwQpEfKju6yyTDWBvg" supplier="_9UnHWgQpEfKju6yyTDWBvg" contract="_9UnHWgQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9UlSIAQpEfKju6yyTDWBvg" name="Location_Tracking"/>
+        <ownedOperation xmi:id="_9UlSIQQpEfKju6yyTDWBvg" name="Alert_Police"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9UlSIgQpEfKju6yyTDWBvg" name="Smartphone Safety Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9UnHWgQpEfKju6yyTDWBvg" name="ISmartphoneSafety">
+        <ownedOperation xmi:id="_9UnHWwQpEfKju6yyTDWBvg" name="Location_Tracking"/>
+        <ownedOperation xmi:id="_9UnHXAQpEfKju6yyTDWBvg" name="Alert_Police"/>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_9Ui15gQpEfKju6yyTDWBvg" name="Police Cloud">
+      <packagedElement xmi:type="uml:Component" xmi:id="_9Ui16AQpEfKju6yyTDWBvg" name="Police"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9UlSJQQpEfKju6yyTDWBvg" name="Protection Service">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9UnuawQpEfKju6yyTDWBvg" name="provides Protection Service" type="_9UnuZQQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9UoVdgQpEfKju6yyTDWBvg" name="requires Traffic Signal Control" type="_9UoVcQQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <interfaceRealization xmi:id="_9UnuagQpEfKju6yyTDWBvg" name="Protection Service realization" client="_9UlSJQQpEfKju6yyTDWBvg" supplier="_9UnuZQQpEfKju6yyTDWBvg" contract="_9UnuZQQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9UlSJwQpEfKju6yyTDWBvg" name="Receive_Notification"/>
+        <ownedOperation xmi:id="_9UlSKAQpEfKju6yyTDWBvg" name="Request_Traffic_Info"/>
+        <ownedOperation xmi:id="_9UlSKQQpEfKju6yyTDWBvg" name="Request_Fast_Route_Info"/>
+        <ownedOperation xmi:id="_9UlSKgQpEfKju6yyTDWBvg" name="Traffic_Signal_Request"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9UlSKwQpEfKju6yyTDWBvg" name="Protection Service Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9UnuZQQpEfKju6yyTDWBvg" name="IProtectionService">
+        <ownedOperation xmi:id="_9UnuZgQpEfKju6yyTDWBvg" name="Receive_Notification"/>
+        <ownedOperation xmi:id="_9UnuZwQpEfKju6yyTDWBvg" name="Request_Traffic_Info"/>
+        <ownedOperation xmi:id="_9UnuaAQpEfKju6yyTDWBvg" name="Request_Fast_Route_Info"/>
+        <ownedOperation xmi:id="_9UnuaQQpEfKju6yyTDWBvg" name="Traffic_Signal_Request"/>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_9Ujc8QQpEfKju6yyTDWBvg" name="Ambulance Cloud">
+      <packagedElement xmi:type="uml:Component" xmi:id="_9Ujc8wQpEfKju6yyTDWBvg" name="Ambulance"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="_9UlSLgQpEfKju6yyTDWBvg" name="Emergency Service">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9UoVewQpEfKju6yyTDWBvg" name="requires Traffic Signal Control" type="_9UoVcQQpEfKju6yyTDWBvg" aggregation="composite" isConjugated="true"/>
+        <ownedOperation xmi:id="_9Ul5MQQpEfKju6yyTDWBvg" name="Receive_Notification"/>
+        <ownedOperation xmi:id="_9Ul5MgQpEfKju6yyTDWBvg" name="Request_Traffic_Info"/>
+        <ownedOperation xmi:id="_9Ul5MwQpEfKju6yyTDWBvg" name="Request_Fast_Route_Info"/>
+        <ownedOperation xmi:id="_9Ul5NAQpEfKju6yyTDWBvg" name="Traffic_Signal_Request"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9Ul5NQQpEfKju6yyTDWBvg" name="Emergency Service Fault Handler"/>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_9Ujc9QQpEfKju6yyTDWBvg" name="Traffic Fog">
+      <packagedElement xmi:type="uml:Component" xmi:id="_9Ul5OAQpEfKju6yyTDWBvg" name="Traffic Signal Control">
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_9UoVdAQpEfKju6yyTDWBvg" name="provides Traffic Signal Control" type="_9UoVcQQpEfKju6yyTDWBvg" aggregation="composite"/>
+        <interfaceRealization xmi:id="_9UoVcwQpEfKju6yyTDWBvg" name="Traffic Signal Control realization" client="_9Ul5OAQpEfKju6yyTDWBvg" supplier="_9UoVcQQpEfKju6yyTDWBvg" contract="_9UoVcQQpEfKju6yyTDWBvg"/>
+        <ownedOperation xmi:id="_9Ul5OgQpEfKju6yyTDWBvg" name="Operate_Signal"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="_9Ul5OwQpEfKju6yyTDWBvg" name="Traffic Signal Control Fault Handler"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="_9UoVcQQpEfKju6yyTDWBvg" name="ITrafficSignalControl">
+        <ownedOperation xmi:id="_9UoVcgQpEfKju6yyTDWBvg" name="Operate_Signal"/>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_9Uo8gQQpEfKju6yyTDWBvg" name="Police Car Unit"/>
+    <packagedElement xmi:type="uml:Usage" xmi:id="_9Uo8gwQpEfKju6yyTDWBvg" name="Police Car Unit location" client="_9Uo8gQQpEfKju6yyTDWBvg" supplier="_9UlSJQQpEfKju6yyTDWBvg"/>
+    <packagedElement xmi:type="uml:Component" xmi:id="_9Uo8hAQpEfKju6yyTDWBvg" name="Ambulance Unit"/>
+    <packagedElement xmi:type="uml:Usage" xmi:id="_9Uo8hgQpEfKju6yyTDWBvg" name="Ambulance Unit location" client="_9Uo8hAQpEfKju6yyTDWBvg" supplier="_9UlSLgQpEfKju6yyTDWBvg"/>
+    <packagedElement xmi:type="uml:Component" xmi:id="_9Uo8hwQpEfKju6yyTDWBvg" name="Roadside Unit"/>
+    <packagedElement xmi:type="uml:Usage" xmi:id="_9Uo8iQQpEfKju6yyTDWBvg" name="Roadside Unit signal state" client="_9Uo8hwQpEfKju6yyTDWBvg" supplier="_9Ul5OAQpEfKju6yyTDWBvg"/>
+    <profileApplication xmi:id="_9UfLgQQpEfKju6yyTDWBvg">
+      <eAnnotations xmi:id="_9UfykAQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="MUP-4-IoT-SoS.profile.uml#_9SFXwQQpEfKju6yyTDWBvg"/>
+      </eAnnotations>
+      <appliedProfile href="MUP-4-IoT-SoS.profile.uml#_9Rb3gAQpEfKju6yyTDWBvg"/>
+    </profileApplication>
+  </uml:Model>
+  <MUP4IoTSoS:Cloud xmi:id="_9UiO0AQpEfKju6yyTDWBvg" base_Package="_9UfykgQpEfKju6yyTDWBvg" uri="urn:example:traffic-cloud" provides="_9Ujc-AQpEfKju6yyTDWBvg _9UkEAgQpEfKju6yyTDWBvg _9UkrEAQpEfKju6yyTDWBvg _9UkrFgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:System xmi:id="_9Ui14QQpEfKju6yyTDWBvg" base_Component="_9Ui14AQpEfKju6yyTDWBvg" owner="City traffic authority" device="_9Uo8iAQpEfKju6yyTDWBvg" microservice="_9Ujc-AQpEfKju6yyTDWBvg _9UkEAgQpEfKju6yyTDWBvg _9UkrEAQpEfKju6yyTDWBvg _9UkrFgQpEfKju6yyTDWBvg _9Ul5OQQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Cloud xmi:id="_9Ui14wQpEfKju6yyTDWBvg" base_Package="_9Ui14gQpEfKju6yyTDWBvg" uri="urn:example:crime-prevention-cloud" provides="_9UkECAQpEfKju6yyTDWBvg _9UkrHAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:System xmi:id="_9Ui15QQpEfKju6yyTDWBvg" base_Component="_9Ui15AQpEfKju6yyTDWBvg" owner="Crime prevention agency" microservice="_9UkECAQpEfKju6yyTDWBvg _9UkrHAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Cloud xmi:id="_9Ui15wQpEfKju6yyTDWBvg" base_Package="_9Ui15gQpEfKju6yyTDWBvg" uri="urn:example:police-cloud" provides="_9UlSJgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:System xmi:id="_9Ujc8AQpEfKju6yyTDWBvg" base_Component="_9Ui16AQpEfKju6yyTDWBvg" owner="Police authority" device="_9Uo8ggQpEfKju6yyTDWBvg" microservice="_9UlSJgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Cloud xmi:id="_9Ujc8gQpEfKju6yyTDWBvg" base_Package="_9Ujc8QQpEfKju6yyTDWBvg" uri="urn:example:ambulance-cloud" provides="_9Ul5MAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:System xmi:id="_9Ujc9AQpEfKju6yyTDWBvg" base_Component="_9Ujc8wQpEfKju6yyTDWBvg" owner="Ambulance authority" device="_9Uo8hQQpEfKju6yyTDWBvg" microservice="_9Ul5MAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Fog xmi:id="_9Ujc9gQpEfKju6yyTDWBvg" base_Package="_9Ujc9QQpEfKju6yyTDWBvg" uri="urn:example:traffic-fog" provides="_9Ul5OQQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9Ujc-AQpEfKju6yyTDWBvg" base_Component="_9Ujc9wQpEfKju6yyTDWBvg" responseTime="50" wcet="100" port="_9UmgRAQpEfKju6yyTDWBvg" faultHandler="_9Ujc-wQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9Ujc-wQpEfKju6yyTDWBvg" base_Component="_9Ujc-gQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9UkEAgQpEfKju6yyTDWBvg" base_Component="_9UkEAQQpEfKju6yyTDWBvg" responseTime="50" wcet="100" port="_9UnHVgQpEfKju6yyTDWBvg" faultHandler="_9UkEBQQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9UkEBQQpEfKju6yyTDWBvg" base_Component="_9UkEBAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9UkECAQpEfKju6yyTDWBvg" base_Component="_9UkEBwQpEfKju6yyTDWBvg" responseTime="50" wcet="100" port="_9UnuYQQpEfKju6yyTDWBvg" faultHandler="_9UkECwQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9UkECwQpEfKju6yyTDWBvg" base_Component="_9UkECgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9UkrEAQpEfKju6yyTDWBvg" base_Component="_9UkEDQQpEfKju6yyTDWBvg" responseTime="150" wcet="300" port="_9UmgQgQpEfKju6yyTDWBvg" faultHandler="_9UkrEwQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9UkrEwQpEfKju6yyTDWBvg" base_Component="_9UkrEgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9UkrFgQpEfKju6yyTDWBvg" base_Component="_9UkrFQQpEfKju6yyTDWBvg" responseTime="250" wcet="500" port="_9UnHVAQpEfKju6yyTDWBvg" faultHandler="_9UkrGQQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9UkrGQQpEfKju6yyTDWBvg" base_Component="_9UkrGAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9UkrHAQpEfKju6yyTDWBvg" base_Component="_9UkrGwQpEfKju6yyTDWBvg" responseTime="200" wcet="400" port="_9UnHXwQpEfKju6yyTDWBvg _9UnubgQpEfKju6yyTDWBvg" faultHandler="_9UlSIwQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9UlSIwQpEfKju6yyTDWBvg" base_Component="_9UlSIgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9UlSJgQpEfKju6yyTDWBvg" base_Component="_9UlSJQQpEfKju6yyTDWBvg" responseTime="100" wcet="200" port="_9UnubAQpEfKju6yyTDWBvg _9UoVdwQpEfKju6yyTDWBvg" faultHandler="_9UlSLAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9UlSLAQpEfKju6yyTDWBvg" base_Component="_9UlSKwQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9Ul5MAQpEfKju6yyTDWBvg" base_Component="_9UlSLgQpEfKju6yyTDWBvg" responseTime="100" wcet="200" port="_9UoVfAQpEfKju6yyTDWBvg" faultHandler="_9Ul5NgQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9Ul5NgQpEfKju6yyTDWBvg" base_Component="_9Ul5NQQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:SimpleService xmi:id="_9Ul5OQQpEfKju6yyTDWBvg" base_Component="_9Ul5OAQpEfKju6yyTDWBvg" responseTime="180" wcet="350" port="_9UoVdQQpEfKju6yyTDWBvg" faultHandler="_9Ul5PAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:FaultHandler xmi:id="_9Ul5PAQpEfKju6yyTDWBvg" base_Component="_9Ul5OwQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Provided xmi:id="_9UmgQgQpEfKju6yyTDWBvg" base_Port="_9UmgQQQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9UmgRAQpEfKju6yyTDWBvg" base_Port="_9UmgQwQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Provided xmi:id="_9UnHVAQpEfKju6yyTDWBvg" base_Port="_9UnHUwQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9UnHVgQpEfKju6yyTDWBvg" base_Port="_9UnHVQQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Provided xmi:id="_9UnHXwQpEfKju6yyTDWBvg" base_Port="_9UnHXgQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9UnuYQQpEfKju6yyTDWBvg" base_Port="_9UnuYAQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Provided xmi:id="_9UnubAQpEfKju6yyTDWBvg" base_Port="_9UnuawQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9UnubgQpEfKju6yyTDWBvg" base_Port="_9UnubQQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Provided xmi:id="_9UoVdQQpEfKju6yyTDWBvg" base_Port="_9UoVdAQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9UoVdwQpEfKju6yyTDWBvg" base_Port="_9UoVdgQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Required xmi:id="_9UoVfAQpEfKju6yyTDWBvg" base_Port="_9UoVewQpEfKju6yyTDWBvg" protocol="HTTP/REST"/>
+  <MUP4IoTSoS:Device xmi:id="_9Uo8ggQpEfKju6yyTDWBvg" base_Component="_9Uo8gQQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Device xmi:id="_9Uo8hQQpEfKju6yyTDWBvg" base_Component="_9Uo8hAQpEfKju6yyTDWBvg"/>
+  <MUP4IoTSoS:Device xmi:id="_9Uo8iAQpEfKju6yyTDWBvg" base_Component="_9Uo8hwQpEfKju6yyTDWBvg"/>
+</xmi:XMI>

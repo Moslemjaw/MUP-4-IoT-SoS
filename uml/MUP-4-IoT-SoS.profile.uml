@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uml:Profile xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_9Rb3gAQpEfKju6yyTDWBvg" name="MUP4IoTSoS" URI="http://github.com/Prof-Aziz/Software-Modelling-Framework/MUP-4-IoT-SoS/1.0" metaclassReference="_9RgwAAQpEfKju6yyTDWBvg _9R2uQQQpEfKju6yyTDWBvg _9R7mwQQpEfKju6yyTDWBvg">
+  <eAnnotations xmi:id="_9SFXwAQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML">
+    <contents xmi:type="ecore:EPackage" xmi:id="_9SFXwQQpEfKju6yyTDWBvg" name="MUP4IoTSoS" nsURI="http://github.com/Prof-Aziz/Software-Modelling-Framework/MUP-4-IoT-SoS/1.0" nsPrefix="MUP4IoTSoS">
+      <eClassifiers xmi:type="ecore:EEnum" xmi:id="_9SFXwgQpEfKju6yyTDWBvg" name="CommunicationStyle">
+        <eAnnotations xmi:id="_9SFXwwQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9Rfh4QQpEfKju6yyTDWBvg"/>
+        <eLiterals xmi:id="_9SFXxAQpEfKju6yyTDWBvg" name="Synchronous"/>
+        <eLiterals xmi:id="_9SFXxQQpEfKju6yyTDWBvg" name="Asynchronous" value="1"/>
+        <eLiterals xmi:id="_9SFXxgQpEfKju6yyTDWBvg" name="Streaming" value="2"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_9SFXxwQpEfKju6yyTDWBvg" name="Device">
+        <eAnnotations xmi:id="_9SFXyAQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9Rfh5QQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFXyQQpEfKju6yyTDWBvg" name="base_Component" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Component"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_9SFXywQpEfKju6yyTDWBvg" name="System">
+        <eAnnotations xmi:id="_9SFXzAQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9R1gIAQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFXzQQpEfKju6yyTDWBvg" name="base_Component" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Component"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_9SFXzwQpEfKju6yyTDWBvg" name="owner" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//String"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFX0QQpEfKju6yyTDWBvg" name="device" ordered="false" upperBound="-1" eType="_9SFXxwQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFX0wQpEfKju6yyTDWBvg" name="microservice" ordered="false" lowerBound="1" upperBound="-1" eType="_9SFX1QQpEfKju6yyTDWBvg"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_9SFX1QQpEfKju6yyTDWBvg" name="Microservice" abstract="true">
+        <eAnnotations xmi:id="_9SFX1gQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9R7myQQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFX1wQpEfKju6yyTDWBvg" name="base_Component" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Component"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_9SFX2QQpEfKju6yyTDWBvg" name="responseTime" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//Integer"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_9SFX2wQpEfKju6yyTDWBvg" name="wcet" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//Integer"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFX3QQpEfKju6yyTDWBvg" name="port" ordered="false" lowerBound="1" upperBound="-1" eType="_9SFX3wQpEfKju6yyTDWBvg"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_9SFX3wQpEfKju6yyTDWBvg" name="ServicePort" abstract="true">
+        <eAnnotations xmi:id="_9SFX4AQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9R7mwAQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFX4QQpEfKju6yyTDWBvg" name="base_Port" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Port"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_9SFX4wQpEfKju6yyTDWBvg" name="communicationStyle" ordered="false" lowerBound="1" eType="_9SFXwgQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_9SFX5QQpEfKju6yyTDWBvg" name="protocol" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//String"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_9SFX5wQpEfKju6yyTDWBvg" name="ServiceProvider" abstract="true">
+        <eAnnotations xmi:id="_9SFX6AQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9R2uQAQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFX6QQpEfKju6yyTDWBvg" name="base_Package" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Package"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_9SFX6wQpEfKju6yyTDWBvg" name="uri" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//String"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFX7QQpEfKju6yyTDWBvg" name="provides" ordered="false" upperBound="-1" eType="_9SFX1QQpEfKju6yyTDWBvg"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_9SFX7wQpEfKju6yyTDWBvg" name="Cloud" eSuperTypes="_9SFX5wQpEfKju6yyTDWBvg">
+        <eAnnotations xmi:id="_9SFX8AQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9R3VUwQpEfKju6yyTDWBvg"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_9SFX8gQpEfKju6yyTDWBvg" name="Fog" eSuperTypes="_9SFX5wQpEfKju6yyTDWBvg">
+        <eAnnotations xmi:id="_9SFX8wQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9R3VVQQpEfKju6yyTDWBvg"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_9SFX9QQpEfKju6yyTDWBvg" name="FaultHandler">
+        <eAnnotations xmi:id="_9SFX9gQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9R3VVwQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFX9wQpEfKju6yyTDWBvg" name="base_Component" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Component"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_9SFX-QQpEfKju6yyTDWBvg" name="Choreographer">
+        <eAnnotations xmi:id="_9SFX-gQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9R6YowQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFX-wQpEfKju6yyTDWBvg" name="base_Component" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Component"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_9SFX_QQpEfKju6yyTDWBvg" name="EmergentBehaviorAnalyzer">
+        <eAnnotations xmi:id="_9SFX_gQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9R6_swQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFX_wQpEfKju6yyTDWBvg" name="base_Component" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Component"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_9SFYAQQpEfKju6yyTDWBvg" name="Provided" eSuperTypes="_9SFX3wQpEfKju6yyTDWBvg">
+        <eAnnotations xmi:id="_9SFYAgQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9R7mxQQpEfKju6yyTDWBvg"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_9SFYBAQpEfKju6yyTDWBvg" name="Required" eSuperTypes="_9SFX3wQpEfKju6yyTDWBvg">
+        <eAnnotations xmi:id="_9SFYBQQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9R7mxwQpEfKju6yyTDWBvg"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_9SFYBwQpEfKju6yyTDWBvg" name="SimpleService" eSuperTypes="_9SFX1QQpEfKju6yyTDWBvg">
+        <eAnnotations xmi:id="_9SFYCAQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9R804wQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFYCQQpEfKju6yyTDWBvg" name="faultHandler" ordered="false" lowerBound="1" eType="_9SFX9QQpEfKju6yyTDWBvg"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_9SFYDAQpEfKju6yyTDWBvg" name="CompositeService" eSuperTypes="_9SFX1QQpEfKju6yyTDWBvg">
+        <eAnnotations xmi:id="_9SFYDQQpEfKju6yyTDWBvg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_9R805QQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFYDgQpEfKju6yyTDWBvg" name="member" ordered="false" lowerBound="2" upperBound="-1" eType="_9SFYBwQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFYEAQpEfKju6yyTDWBvg" name="faultHandler" ordered="false" lowerBound="1" eType="_9SFX9QQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFYEgQpEfKju6yyTDWBvg" name="choreographer" ordered="false" lowerBound="1" eType="_9SFX-QQpEfKju6yyTDWBvg"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_9SFYFAQpEfKju6yyTDWBvg" name="analyzer" ordered="false" eType="_9SFX_QQpEfKju6yyTDWBvg"/>
+      </eClassifiers>
+    </contents>
+  </eAnnotations>
+  <elementImport xmi:id="_9Rb3gQQpEfKju6yyTDWBvg">
+    <importedElement xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+  </elementImport>
+  <elementImport xmi:id="_9Rfh4AQpEfKju6yyTDWBvg">
+    <importedElement xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+  </elementImport>
+  <elementImport xmi:id="_9RgwAAQpEfKju6yyTDWBvg">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Component"/>
+  </elementImport>
+  <elementImport xmi:id="_9R2uQQQpEfKju6yyTDWBvg">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Package"/>
+  </elementImport>
+  <elementImport xmi:id="_9R7mwQQpEfKju6yyTDWBvg">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Port"/>
+  </elementImport>
+  <packagedElement xmi:type="uml:Enumeration" xmi:id="_9Rfh4QQpEfKju6yyTDWBvg" name="CommunicationStyle">
+    <ownedLiteral xmi:id="_9Rfh4gQpEfKju6yyTDWBvg" name="Synchronous"/>
+    <ownedLiteral xmi:id="_9Rfh4wQpEfKju6yyTDWBvg" name="Asynchronous"/>
+    <ownedLiteral xmi:id="_9Rfh5AQpEfKju6yyTDWBvg" name="Streaming"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_9Rfh5QQpEfKju6yyTDWBvg" name="Device">
+    <ownedAttribute xmi:id="_9R05EQQpEfKju6yyTDWBvg" name="base_Component" association="_9Ryc0AQpEfKju6yyTDWBvg">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Component"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_9Ryc0AQpEfKju6yyTDWBvg" name="Component_Device" memberEnd="_9R05EAQpEfKju6yyTDWBvg _9R05EQQpEfKju6yyTDWBvg">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_9R05EAQpEfKju6yyTDWBvg" name="extension_Device" type="_9Rfh5QQpEfKju6yyTDWBvg" aggregation="composite" association="_9Ryc0AQpEfKju6yyTDWBvg"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_9R1gIAQpEfKju6yyTDWBvg" name="System">
+    <ownedAttribute xmi:id="_9R2HMgQpEfKju6yyTDWBvg" name="base_Component" association="_9R2HMAQpEfKju6yyTDWBvg">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Component"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_9R9b8AQpEfKju6yyTDWBvg" name="owner">
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R-qEAQpEfKju6yyTDWBvg" value="1"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R-qEQQpEfKju6yyTDWBvg" value="1"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_9R-qEgQpEfKju6yyTDWBvg" name="device" type="_9Rfh5QQpEfKju6yyTDWBvg">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R-qEwQpEfKju6yyTDWBvg"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R-qFAQpEfKju6yyTDWBvg" value="*"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_9R-qFQQpEfKju6yyTDWBvg" name="microservice" type="_9R7myQQpEfKju6yyTDWBvg">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R-qFgQpEfKju6yyTDWBvg" value="1"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R-qFwQpEfKju6yyTDWBvg" value="*"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_9R2HMAQpEfKju6yyTDWBvg" name="Component_System" memberEnd="_9R2HMQQpEfKju6yyTDWBvg _9R2HMgQpEfKju6yyTDWBvg">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_9R2HMQQpEfKju6yyTDWBvg" name="extension_System" type="_9R1gIAQpEfKju6yyTDWBvg" aggregation="composite" association="_9R2HMAQpEfKju6yyTDWBvg"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_9R2uQAQpEfKju6yyTDWBvg" name="ServiceProvider" isAbstract="true">
+    <ownedAttribute xmi:id="_9R3VUgQpEfKju6yyTDWBvg" name="base_Package" association="_9R3VUAQpEfKju6yyTDWBvg">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Package"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_9R-qGAQpEfKju6yyTDWBvg" name="uri">
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R-qGQQpEfKju6yyTDWBvg" value="1"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R_RIAQpEfKju6yyTDWBvg" value="1"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_9R_RIQQpEfKju6yyTDWBvg" name="provides" type="_9R7myQQpEfKju6yyTDWBvg">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R_RIgQpEfKju6yyTDWBvg"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R_RIwQpEfKju6yyTDWBvg" value="*"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_9R3VUAQpEfKju6yyTDWBvg" name="Package_ServiceProvider" memberEnd="_9R3VUQQpEfKju6yyTDWBvg _9R3VUgQpEfKju6yyTDWBvg">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_9R3VUQQpEfKju6yyTDWBvg" name="extension_ServiceProvider" type="_9R2uQAQpEfKju6yyTDWBvg" aggregation="composite" association="_9R3VUAQpEfKju6yyTDWBvg"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_9R3VUwQpEfKju6yyTDWBvg" name="Cloud">
+    <generalization xmi:id="_9R3VVAQpEfKju6yyTDWBvg" general="_9R2uQAQpEfKju6yyTDWBvg"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_9R3VVQQpEfKju6yyTDWBvg" name="Fog">
+    <generalization xmi:id="_9R3VVgQpEfKju6yyTDWBvg" general="_9R2uQAQpEfKju6yyTDWBvg"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_9R3VVwQpEfKju6yyTDWBvg" name="FaultHandler">
+    <ownedAttribute xmi:id="_9R6YogQpEfKju6yyTDWBvg" name="base_Component" association="_9R6YoAQpEfKju6yyTDWBvg">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Component"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_9R6YoAQpEfKju6yyTDWBvg" name="Component_FaultHandler" memberEnd="_9R6YoQQpEfKju6yyTDWBvg _9R6YogQpEfKju6yyTDWBvg">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_9R6YoQQpEfKju6yyTDWBvg" name="extension_FaultHandler" type="_9R3VVwQpEfKju6yyTDWBvg" aggregation="composite" association="_9R6YoAQpEfKju6yyTDWBvg"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_9R6YowQpEfKju6yyTDWBvg" name="Choreographer">
+    <ownedAttribute xmi:id="_9R6_sgQpEfKju6yyTDWBvg" name="base_Component" association="_9R6_sAQpEfKju6yyTDWBvg">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Component"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_9R6_sAQpEfKju6yyTDWBvg" name="Component_Choreographer" memberEnd="_9R6_sQQpEfKju6yyTDWBvg _9R6_sgQpEfKju6yyTDWBvg">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_9R6_sQQpEfKju6yyTDWBvg" name="extension_Choreographer" type="_9R6YowQpEfKju6yyTDWBvg" aggregation="composite" association="_9R6_sAQpEfKju6yyTDWBvg"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_9R6_swQpEfKju6yyTDWBvg" name="EmergentBehaviorAnalyzer">
+    <ownedAttribute xmi:id="_9R6_tgQpEfKju6yyTDWBvg" name="base_Component" association="_9R6_tAQpEfKju6yyTDWBvg">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Component"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_9R6_tAQpEfKju6yyTDWBvg" name="Component_EmergentBehaviorAnalyzer" memberEnd="_9R6_tQQpEfKju6yyTDWBvg _9R6_tgQpEfKju6yyTDWBvg">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_9R6_tQQpEfKju6yyTDWBvg" name="extension_EmergentBehaviorAnalyzer" type="_9R6_swQpEfKju6yyTDWBvg" aggregation="composite" association="_9R6_tAQpEfKju6yyTDWBvg"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_9R7mwAQpEfKju6yyTDWBvg" name="ServicePort" isAbstract="true">
+    <ownedAttribute xmi:id="_9R7mxAQpEfKju6yyTDWBvg" name="base_Port" association="_9R7mwgQpEfKju6yyTDWBvg">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Port"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_9R_RJAQpEfKju6yyTDWBvg" name="communicationStyle" type="_9Rfh4QQpEfKju6yyTDWBvg">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R_RJQQpEfKju6yyTDWBvg" value="1"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R_RJgQpEfKju6yyTDWBvg" value="1"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_9R_RJwQpEfKju6yyTDWBvg" name="protocol">
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R_RKAQpEfKju6yyTDWBvg" value="1"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R_RKQQpEfKju6yyTDWBvg" value="1"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_9R7mwgQpEfKju6yyTDWBvg" name="Port_ServicePort" memberEnd="_9R7mwwQpEfKju6yyTDWBvg _9R7mxAQpEfKju6yyTDWBvg">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_9R7mwwQpEfKju6yyTDWBvg" name="extension_ServicePort" type="_9R7mwAQpEfKju6yyTDWBvg" aggregation="composite" association="_9R7mwgQpEfKju6yyTDWBvg"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_9R7mxQQpEfKju6yyTDWBvg" name="Provided">
+    <generalization xmi:id="_9R7mxgQpEfKju6yyTDWBvg" general="_9R7mwAQpEfKju6yyTDWBvg"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_9R7mxwQpEfKju6yyTDWBvg" name="Required">
+    <generalization xmi:id="_9R7myAQpEfKju6yyTDWBvg" general="_9R7mwAQpEfKju6yyTDWBvg"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_9R7myQQpEfKju6yyTDWBvg" name="Microservice" isAbstract="true">
+    <ownedAttribute xmi:id="_9R804gQpEfKju6yyTDWBvg" name="base_Component" association="_9R804AQpEfKju6yyTDWBvg">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Component"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_9R_RKgQpEfKju6yyTDWBvg" name="responseTime">
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R_RKwQpEfKju6yyTDWBvg" value="1"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R_RLAQpEfKju6yyTDWBvg" value="1"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_9R_RLQQpEfKju6yyTDWBvg" name="wcet">
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R_RLgQpEfKju6yyTDWBvg" value="1"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R_RLwQpEfKju6yyTDWBvg" value="1"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_9R_RMAQpEfKju6yyTDWBvg" name="port" type="_9R7mwAQpEfKju6yyTDWBvg">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R_RMQQpEfKju6yyTDWBvg" value="1"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R_RMgQpEfKju6yyTDWBvg" value="*"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_9R804AQpEfKju6yyTDWBvg" name="Component_Microservice" memberEnd="_9R804QQpEfKju6yyTDWBvg _9R804gQpEfKju6yyTDWBvg">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_9R804QQpEfKju6yyTDWBvg" name="extension_Microservice" type="_9R7myQQpEfKju6yyTDWBvg" aggregation="composite" association="_9R804AQpEfKju6yyTDWBvg"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_9R804wQpEfKju6yyTDWBvg" name="SimpleService">
+    <generalization xmi:id="_9R805AQpEfKju6yyTDWBvg" general="_9R7myQQpEfKju6yyTDWBvg"/>
+    <ownedAttribute xmi:id="_9R_RMwQpEfKju6yyTDWBvg" name="faultHandler" type="_9R3VVwQpEfKju6yyTDWBvg">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R_RNAQpEfKju6yyTDWBvg" value="1"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R_RNQQpEfKju6yyTDWBvg" value="1"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_9R805QQpEfKju6yyTDWBvg" name="CompositeService">
+    <generalization xmi:id="_9R805gQpEfKju6yyTDWBvg" general="_9R7myQQpEfKju6yyTDWBvg"/>
+    <ownedAttribute xmi:id="_9R_RNgQpEfKju6yyTDWBvg" name="member" type="_9R804wQpEfKju6yyTDWBvg">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R_RNwQpEfKju6yyTDWBvg" value="2"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R_ROAQpEfKju6yyTDWBvg" value="*"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_9R_ROQQpEfKju6yyTDWBvg" name="faultHandler" type="_9R3VVwQpEfKju6yyTDWBvg">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R_ROgQpEfKju6yyTDWBvg" value="1"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R_ROwQpEfKju6yyTDWBvg" value="1"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_9R_RPAQpEfKju6yyTDWBvg" name="choreographer" type="_9R6YowQpEfKju6yyTDWBvg">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R_RPQQpEfKju6yyTDWBvg" value="1"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R_RPgQpEfKju6yyTDWBvg" value="1"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_9R_RPwQpEfKju6yyTDWBvg" name="analyzer" type="_9R6_swQpEfKju6yyTDWBvg">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9R_RQAQpEfKju6yyTDWBvg"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9R_RQQQpEfKju6yyTDWBvg" value="1"/>
+    </ownedAttribute>
+  </packagedElement>
+</uml:Profile>
